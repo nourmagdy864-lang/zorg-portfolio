@@ -52,7 +52,8 @@ const featuredProjects = [
     {"image": "website-office-card.webp", "title": "ZORG OS 3D", "type": "Virtual office demo", "href": "https://nourmagdy864-lang.github.io/zorg-os/3d/"},
     {"image": "website-sofra-card.webp", "title": "سُفرة", "type": "Restaurant website demo", "href": "https://nourmagdy864-lang.github.io/sofra/"},
     {"image": "website-zorg-media-card.webp", "title": "ZORG Media", "type": "Agency website", "href": "https://nourmagdy864-lang.github.io/zorg-site/"},
-    {"image": "website-baba-card.webp", "title": "BABA Café", "type": "Café website & digital menu", "href": "https://baba-cafe-menu.surge.sh/"}
+    {"image": "website-baba-card.webp", "title": "BABA Café", "type": "Café website & digital menu", "href": "https://baba-cafe-menu.surge.sh/"},
+    {"image": "app-kurasa-card.webp", "title": "الكراسة الصفراء", "type": "Android app", "app": true}
 ];
 
 const legacyImages = [
@@ -114,6 +115,10 @@ for (const project of projects) {
     if (project.href) {
         card.classList.add("project-link");
         card.href = project.href;
+    }
+
+    if (project.app) {
+        card.classList.add("project-app");
     }
 
     const overlay = document.createElement("div");

@@ -1637,3 +1637,12 @@ transform:translateY(-5px);
 .project-card.project-link:hover img {
     transform: scale(1.02);
 }
+
+/* Android app tiles use the same card treatment without a link. */
+.project-card.project-app img {
+    object-fit: fill;
+}
+
+.project-card.project-app:hover img {
+    transform: scale(1.02);
+}
