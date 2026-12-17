@@ -46,76 +46,88 @@ function cursorNormal(){
 const gallery = document.getElementById("gallery");
 
 
-const projects = [
-
-"project1.jpg",
-"project2.jpg",
-"project3.jpg",
-"project4.jpg",
-"project5.jpg",
-"project6.jpg",
-"project7.jpg",
-"project8.jpg",
-"project9.jpg",
-"project10.jpg",
-"project11.jpg",
-"project12.jpg",
-"project13.jpg",
-"project14.jpg",
-"project15.jpg",
-"project16.jpg",
-"project17.jpg",
-
-"project18.png",
-"project19.png",
-"project20.png",
-"project21.png",
-"project22.png",
-"project23.png",
-"project24.png",
-"project25.png",
-"project26.png",
-"project27.png",
-"project28.png",
-"project29.png",
-"project30.png"
-
+const featuredProjects = [
+    {"image": "website-linguini.webp", "title": "Linguini", "type": "Restaurant website", "href": "https://nourmagdy864-lang.github.io/langueni/", "position": 40},
+    {"image": "website-kushk.webp", "title": "Kushk Cashier", "type": "Cashier web app", "href": "https://nourmagdy864-lang.github.io/kushk-cashier/kushk_cashier.html", "position": 0},
+    {"image": "website-office.webp", "title": "ZORG OS 3D", "type": "Virtual office demo", "href": "https://nourmagdy864-lang.github.io/zorg-os/3d/", "position": 33},
+    {"image": "website-sofra.webp", "title": "سُفرة", "type": "Restaurant website demo", "href": "https://nourmagdy864-lang.github.io/sofra/", "position": 68},
+    {"image": "website-zorg-media.webp", "title": "ZORG Media", "type": "Agency website", "href": "https://nourmagdy864-lang.github.io/zorg-site/", "position": 0}
 ];
 
+const legacyImages = [
+    "project1.jpg",
+    "project2.jpg",
+    "project3.jpg",
+    "project4.jpg",
+    "project5.jpg",
+    "project6.jpg",
+    "project7.jpg",
+    "project8.jpg",
+    "project9.jpg",
+    "project10.jpg",
+    "project11.jpg",
+    "project12.jpg",
+    "project13.jpg",
+    "project14.jpg",
+    "project15.jpg",
+    "project16.jpg",
+    "project17.jpg",
+    "project18.png",
+    "project19.png",
+    "project20.png",
+    "project21.png",
+    "project22.png",
+    "project23.png",
+    "project24.png",
+    "project25.png",
+    "project26.png",
+    "project27.png",
+    "project28.png",
+    "project29.png",
+    "project30.png"
+];
 
+const legacyProjects = legacyImages.map((image, index) => ({
+    image,
+    title: `Project ${index + 1}`,
+    type: "ZORG Creative Work"
+}));
 
-projects.forEach((image,index)=>{
+const projects = [
+    ...featuredProjects,
+    ...legacyProjects.slice(5),
+    ...legacyProjects.slice(0, 5)
+];
 
+const galleryCards = document.createDocumentFragment();
 
-gallery.innerHTML += `
+for (const project of projects) {
+    const card = document.createElement(project.href ? "a" : "div");
+    card.className = "project-card";
 
-<div class="project-card">
+    const photo = document.createElement("img");
+    photo.className = "project-image";
+    photo.src = `assets/images/${project.image}`;
+    photo.alt = "";
 
+    if (project.href) {
+        card.classList.add("project-link");
+        card.href = project.href;
+        photo.style.objectPosition = `center ${project.position}%`;
+    }
 
-<img class="project-image" src="assets/images/${image}">
+    const overlay = document.createElement("div");
+    overlay.className = "overlay";
+    const heading = document.createElement("h3");
+    heading.textContent = project.title;
+    const description = document.createElement("p");
+    description.textContent = project.type;
+    overlay.append(heading, description);
+    card.append(photo, overlay);
+    galleryCards.append(card);
+}
 
-
-<div class="overlay">
-
-<h3>
-Project ${index + 1}
-</h3>
-
-
-<p>
-ZORG Creative Work
-</p>
-
-
-</div>
-
-
-</div>
-
-`;
-
-});
-
+gallery.append(galleryCards);
 
 
 
@@ -258,7 +270,7 @@ const close = document.querySelector(".close");
 // فتح الصورة
 document.addEventListener("click", function(e){
 
-    if(e.target.classList.contains("project-image")){
+    if(e.target.classList.contains("project-image") && !e.target.closest(".project-link")){
 
         lightbox.classList.add("active");
         lightboxImg.src = e.target.src;
