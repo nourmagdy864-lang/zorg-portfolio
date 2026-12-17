@@ -1629,16 +1629,11 @@ transform:translateY(-5px);
     outline-offset: 4px;
 }
 
-
-/* Menu screenshots stay whole and end above the unchanged tile caption. */
-.project-card .project-image-framed {
-    display: block;
-    height: calc(100% - 82px);
-    object-fit: contain;
-    object-position: center;
-    background: #0e0e0e;
+/* These screenshots include their own clear space for the overlaid caption. */
+.project-card.project-link img {
+    object-fit: fill;
 }
 
-.project-card:hover .project-image-framed {
-    transform: none;
+.project-card.project-link:hover img {
+    transform: scale(1.02);
 }
