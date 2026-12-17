@@ -51,7 +51,8 @@ const featuredProjects = [
     {"image": "website-kushk-card.webp", "title": "Kushk Cashier", "type": "Cashier web app", "href": "https://nourmagdy864-lang.github.io/kushk-cashier/kushk_cashier.html"},
     {"image": "website-office-card.webp", "title": "ZORG OS 3D", "type": "Virtual office demo", "href": "https://nourmagdy864-lang.github.io/zorg-os/3d/"},
     {"image": "website-sofra-card.webp", "title": "سُفرة", "type": "Restaurant website demo", "href": "https://nourmagdy864-lang.github.io/sofra/"},
-    {"image": "website-zorg-media-card.webp", "title": "ZORG Media", "type": "Agency website", "href": "https://nourmagdy864-lang.github.io/zorg-site/"}
+    {"image": "website-zorg-media-card.webp", "title": "ZORG Media", "type": "Agency website", "href": "https://nourmagdy864-lang.github.io/zorg-site/"},
+    {"image": "website-baba-card.webp", "title": "BABA Café", "type": "Café website & digital menu", "href": "https://baba-cafe-menu.surge.sh/"}
 ];
 
 const legacyImages = [
