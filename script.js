@@ -47,10 +47,10 @@ const gallery = document.getElementById("gallery");
 
 
 const featuredProjects = [
-    {"image": "website-linguini.webp", "title": "Linguini", "type": "Restaurant website", "href": "https://nourmagdy864-lang.github.io/langueni/", "position": 40},
+    {"image": "website-linguini-menu.webp", "title": "Linguini", "type": "Restaurant website", "href": "https://nourmagdy864-lang.github.io/langueni/", "framed": true},
     {"image": "website-kushk.webp", "title": "Kushk Cashier", "type": "Cashier web app", "href": "https://nourmagdy864-lang.github.io/kushk-cashier/kushk_cashier.html", "position": 0},
     {"image": "website-office.webp", "title": "ZORG OS 3D", "type": "Virtual office demo", "href": "https://nourmagdy864-lang.github.io/zorg-os/3d/", "position": 33},
-    {"image": "website-sofra.webp", "title": "سُفرة", "type": "Restaurant website demo", "href": "https://nourmagdy864-lang.github.io/sofra/", "position": 68},
+    {"image": "website-sofra-menu.webp", "title": "سُفرة", "type": "Restaurant website demo", "href": "https://nourmagdy864-lang.github.io/sofra/", "framed": true},
     {"image": "website-zorg-media.webp", "title": "ZORG Media", "type": "Agency website", "href": "https://nourmagdy864-lang.github.io/zorg-site/", "position": 0}
 ];
 
@@ -113,7 +113,11 @@ for (const project of projects) {
     if (project.href) {
         card.classList.add("project-link");
         card.href = project.href;
-        photo.style.objectPosition = `center ${project.position}%`;
+        if (project.framed) {
+            photo.classList.add("project-image-framed");
+        } else {
+            photo.style.objectPosition = `center ${project.position}%`;
+        }
     }
 
     const overlay = document.createElement("div");

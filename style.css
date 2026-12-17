@@ -1628,3 +1628,17 @@ transform:translateY(-5px);
     outline: 2px solid var(--second);
     outline-offset: 4px;
 }
+
+
+/* Menu screenshots stay whole and end above the unchanged tile caption. */
+.project-card .project-image-framed {
+    display: block;
+    height: calc(100% - 82px);
+    object-fit: contain;
+    object-position: center;
+    background: #0e0e0e;
+}
+
+.project-card:hover .project-image-framed {
+    transform: none;
+}
