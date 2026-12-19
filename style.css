@@ -1646,3 +1646,50 @@ transform:translateY(-5px);
 .project-card.project-app:hover img {
     transform: scale(1.02);
 }
+
+
+/* Vertical clip in the gallery: the whole frame stays visible, a blurred copy of its
+   own still fills the sides so the card keeps the grid's 350px shape. */
+.project-card.project-video {
+    background: #08080a;
+    isolation: isolate;
+}
+
+.project-card.project-video::before {
+    content: "";
+    position: absolute;
+    inset: -24px;
+    background-image: var(--poster);
+    background-position: center;
+    background-size: cover;
+    filter: blur(22px) brightness(.5) saturate(1.15);
+    transform: scale(1.08);
+    z-index: 0;
+}
+
+.project-card.project-video .project-video-el {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    /* the ad's own captions run along the bottom of the frame, so the clip stops above the
+       gallery caption instead of sitting under its black gradient */
+    height: calc(100% - 62px);
+    object-fit: contain;
+    background: transparent;
+    transition: transform .6s ease;
+}
+
+.project-card.project-video:hover .project-video-el {
+    transform: scale(1.03);
+}
+
+.project-card.project-video .overlay {
+    z-index: 2;
+}
+
+@media (max-width: 768px) {
+    .project-card.project-video {
+        height: 400px;
+    }
+}

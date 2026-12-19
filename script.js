@@ -53,7 +53,8 @@ const featuredProjects = [
     {"image": "website-sofra-card.webp", "title": "سُفرة", "type": "Restaurant website demo", "href": "https://nourmagdy864-lang.github.io/sofra/"},
     {"image": "website-zorg-media-card.webp", "title": "ZORG Media", "type": "Agency website", "href": "https://nourmagdy864-lang.github.io/zorg-site/"},
     {"image": "website-baba-card.webp", "title": "BABA Café", "type": "Café website & digital menu", "href": "https://baba-cafe-menu.surge.sh/"},
-    {"image": "app-kurasa-card.webp", "title": "الكراسة الصفراء", "type": "Android app", "app": true}
+    {"image": "app-kurasa-card.webp", "title": "الكراسة الصفراء", "type": "Android app", "app": true},
+    {"video": "senyorita-ad.mp4", "poster": "senyorita-ad-poster.jpg", "title": "سينيوريتا", "type": "Restaurant website · ad", "vertical": true}
 ];
 
 const legacyImages = [
@@ -107,10 +108,36 @@ for (const project of projects) {
     const card = document.createElement(project.href ? "a" : "div");
     card.className = "project-card";
 
-    const photo = document.createElement("img");
-    photo.className = "project-image";
-    photo.src = `assets/images/${project.image}`;
-    photo.alt = "";
+    let photo;
+
+    if (project.video) {
+        /* A vertical clip: the whole frame stays visible, with a blurred still of the same
+           frame filling the sides, so the card keeps the gallery's size and shape. */
+        card.classList.add("project-video");
+        card.style.setProperty("--poster", `url(assets/images/${project.poster})`);
+
+        photo = document.createElement("video");
+        photo.className = "project-video-el";
+        photo.muted = true;
+        photo.loop = true;
+        photo.playsInline = true;
+        photo.setAttribute("muted", "");
+        photo.setAttribute("playsinline", "");
+        photo.setAttribute("webkit-playsinline", "");
+        photo.setAttribute("preload", "none");
+        photo.setAttribute("poster", `assets/images/${project.poster}`);
+        photo.setAttribute("aria-label", `${project.title} — ${project.type}`);
+
+        const source = document.createElement("source");
+        source.src = `assets/video/${project.video}`;
+        source.type = "video/mp4";
+        photo.append(source);
+    } else {
+        photo = document.createElement("img");
+        photo.className = "project-image";
+        photo.src = `assets/images/${project.image}`;
+        photo.alt = "";
+    }
 
     if (project.href) {
         card.classList.add("project-link");
@@ -133,6 +160,54 @@ for (const project of projects) {
 }
 
 gallery.append(galleryCards);
+
+
+
+// ===============================
+// Gallery video tiles
+// ===============================
+
+
+const galleryVideos = document.querySelectorAll(".project-video-el");
+
+
+if (galleryVideos.length) {
+
+    const start = (video) => {
+        const playing = video.play();
+        if (playing && typeof playing.catch === "function") playing.catch(() => {});
+    };
+
+    if ("IntersectionObserver" in window) {
+
+        const watcher = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                const video = entry.target;
+                if (entry.isIntersecting) {
+                    start(video);
+                } else {
+                    video.pause();
+                }
+            });
+        }, { threshold: 0.35 });
+
+        galleryVideos.forEach((video) => watcher.observe(video));
+
+    } else {
+
+        galleryVideos.forEach(start);
+
+    }
+
+    /* Tapping the tile pauses or resumes it, the way a phone plays a clip in place. */
+    galleryVideos.forEach((video) => {
+        video.addEventListener("click", () => {
+            if (video.paused) start(video);
+            else video.pause();
+        });
+    });
+
+}
 
 
 
