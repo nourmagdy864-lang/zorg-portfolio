@@ -47,15 +47,22 @@ const gallery = document.getElementById("gallery");
 
 
 const featuredProjects = [
-    {"image": "website-linguini-card.webp", "title": "Linguini", "type": "Restaurant website", "href": "https://nourmagdy864-lang.github.io/langueni/"},
-    {"image": "website-kushk-card.webp", "title": "Kushk Cashier", "type": "Cashier web app", "href": "https://nourmagdy864-lang.github.io/kushk-cashier/kushk_cashier.html"},
-    {"image": "website-office-card.webp", "title": "ZORG OS 3D", "type": "Virtual office demo", "href": "https://nourmagdy864-lang.github.io/zorg-os/3d/"},
-    {"image": "website-sofra-card.webp", "title": "سُفرة", "type": "Restaurant website demo", "href": "https://nourmagdy864-lang.github.io/sofra/"},
-    {"image": "website-zorg-media-card.webp", "title": "ZORG Media", "type": "Agency website", "href": "https://nourmagdy864-lang.github.io/zorg-site/"},
-    {"image": "website-baba-card.webp", "title": "BABA Café", "type": "Café website & digital menu", "href": "https://baba-cafe-menu.surge.sh/"},
-    {"image": "app-kurasa-card.webp", "title": "الكراسة الصفراء", "type": "Android app", "app": true},
-    {"video": "senyorita-ad.mp4", "poster": "senyorita-ad-poster.jpg", "title": "سينيوريتا", "type": "Restaurant website · ad", "vertical": true}
+    {"image": "website-linguini-card.webp", "title": "Linguini", "type": "Restaurant website", "href": "https://nourmagdy864-lang.github.io/langueni/", "added": "2026-12-17T18:54:10+02:00"},
+    {"image": "website-kushk-card.webp", "title": "Kushk Cashier", "type": "Cashier web app", "href": "https://nourmagdy864-lang.github.io/kushk-cashier/kushk_cashier.html", "added": "2026-12-17T18:54:10+02:00"},
+    {"image": "website-office-card.webp", "title": "ZORG OS 3D", "type": "Virtual office demo", "href": "https://nourmagdy864-lang.github.io/zorg-os/3d/", "added": "2026-12-17T18:54:10+02:00"},
+    {"image": "website-sofra-card.webp", "title": "سُفرة", "type": "Restaurant website demo", "href": "https://nourmagdy864-lang.github.io/sofra/", "added": "2026-12-17T18:54:10+02:00"},
+    {"image": "website-zorg-media-card.webp", "title": "ZORG Media", "type": "Agency website", "href": "https://nourmagdy864-lang.github.io/zorg-site/", "added": "2026-12-17T18:54:10+02:00"},
+    {"image": "website-baba-card.webp", "title": "BABA Café", "type": "Café website & digital menu", "href": "https://baba-cafe-menu.surge.sh/", "added": "2026-12-17T19:11:47+02:00"},
+    {"image": "app-kurasa-card.webp", "title": "الكراسة الصفراء", "type": "Android app", "app": true, "added": "2026-12-17T19:18:11+02:00"},
+    {"video": "senyorita-ad.mp4", "poster": "senyorita-ad-poster.jpg", "title": "سينيوريتا", "type": "Restaurant website · ad", "vertical": true, "added": "2026-12-19T21:15:21+02:00"}
 ];
+
+/* Newest first: every featured card carries the date it was added, and the grid sorts on
+   that date, so a new card lands at the top by itself. Cards added in the same batch keep
+   the order they are listed in. To add one: give it "added" and put it wherever you like. */
+const featuredOrdered = [...featuredProjects].sort((a, b) =>
+    (b.added || "").localeCompare(a.added || "")
+);
 
 const legacyImages = [
     "project1.jpg",
@@ -97,7 +104,7 @@ const legacyProjects = legacyImages.map((image, index) => ({
 }));
 
 const projects = [
-    ...featuredProjects,
+    ...featuredOrdered,
     ...legacyProjects.slice(5),
     ...legacyProjects.slice(0, 5)
 ];
