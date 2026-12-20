@@ -54,7 +54,8 @@ const featuredProjects = [
     {"image": "website-zorg-media-card.webp", "title": "ZORG Media", "type": "Agency website", "href": "https://nourmagdy864-lang.github.io/zorg-site/", "added": "2026-12-17T18:54:10+02:00"},
     {"image": "website-baba-card.webp", "title": "BABA Café", "type": "Café website & digital menu", "href": "https://baba-cafe-menu.surge.sh/", "added": "2026-12-17T19:11:47+02:00"},
     {"image": "app-kurasa-card.webp", "title": "الكراسة الصفراء", "type": "Android app", "app": true, "added": "2026-12-17T19:18:11+02:00"},
-    {"video": "senyorita-ad.mp4", "poster": "senyorita-ad-poster.jpg", "title": "سينيوريتا", "type": "Restaurant website · ad", "vertical": true, "added": "2026-12-19T21:15:21+02:00"}
+    {"video": "senyorita-ad.mp4", "poster": "senyorita-ad-poster.jpg", "title": "سينيوريتا", "type": "Restaurant website · ad", "vertical": true, "added": "2026-12-19T21:15:21+02:00"},
+    {"image": "website-kushk-menu-card.webp", "title": "مطعم الكشك", "type": "Restaurant website & digital menu", "href": "https://nourmagdy864-lang.github.io/kushk/", "added": "2026-12-20T04:11:00+02:00"}
 ];
 
 /* Newest first: every featured card carries the date it was added, and the grid sorts on
