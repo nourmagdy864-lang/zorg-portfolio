@@ -1,0 +1,14 @@
+# local test browser profiles, logs and screenshots (not part of the site)
+/d5*/
+/diag*/
+/live-m1/
+/loc1/
+/s[0-9]*/
+*.log
+/crop-*.png
+/shot-*.png
+/live-*.png
+/diag*.py
+/shot*.py
+/live3.py
+/shoturl.py
